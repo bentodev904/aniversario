@@ -1,0 +1,16 @@
+---
+interface Props {
+  titulo?: string;
+}
+
+const { titulo } = Astro.props;
+---
+
+<section class="w-full max-w-2xl">
+  {titulo && <h2 class="font-display text-2xl font-bold tracking-tight sm:text-3xl">{titulo}</h2>}
+  <div class:list={["space-y-4 font-letter text-lg leading-8", titulo && "mt-4"]}>
+    <slot>
+      <p class="italic text-ink/50">[Escreva aqui o texto do enigma.]</p>
+    </slot>
+  </div>
+</section>

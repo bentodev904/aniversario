@@ -1,0 +1,51 @@
+---
+import EnigmaLayout from "../../layouts/EnigmaLayout.astro";
+import BlocoTexto from "../../components/BlocoTexto.astro";
+import Arquivo from "../../components/Arquivo.astro";
+import Quiz from "../../components/Quiz";
+import type { Pergunta } from "../../components/Quiz";
+import ImagemEditavel from "../../components/ImagemEditavel";
+import ProximoPasso from "../../components/ProximoPasso";
+
+const perguntas: Pergunta[] = [
+  {
+    tipo: "escolha",
+    pergunta: "[Pergunta 1 de múltipla escolha]",
+    opcoes: ["[Opção A]", "[Opção B]", "[Opção C]"],
+    correta: 0,
+    dica: "[Dica opcional]",
+  },
+  {
+    tipo: "texto",
+    pergunta: "[Pergunta 2, com resposta escrita]",
+    respostas: ["resposta", "outra forma aceita"],
+    dica: "[Dica opcional]",
+  },
+];
+---
+
+<EnigmaLayout numero={1} total={1} titulo="[Título do enigma]">
+  <BlocoTexto titulo="[Título do texto]">
+    <p>[Escreva aqui o texto que introduz o enigma.]</p>
+    <p>[Você pode usar quantos parágrafos quiser.]</p>
+  </BlocoTexto>
+
+  <ImagemEditavel
+    client:load
+    src="/enigmas/exemplo.svg"
+    alt="[Descreva a imagem]"
+    legenda="[Legenda opcional]"
+    enigmaId="e1-imagem"
+    alvo={{ brilho: 200, tolerancia: 20 }}
+    dica="[Dica opcional sobre como ajustar a imagem]"
+    mensagemRevelada="[Mensagem que aparece quando a imagem é ajustada corretamente]"
+  />
+
+  <Quiz client:load enigmaId="e1-quiz" perguntas={perguntas} mensagemFinal="[Mensagem ao acertar tudo]" />
+
+  <Arquivo nome="[Nome do arquivo]" descricao="[O que há dentro dele]" href="/arquivos/arquivo-exemplo.txt" />
+
+  <BlocoTexto />
+
+  <ProximoPasso client:load href="/carta" exige={["e1-imagem", "e1-quiz"]} />
+</EnigmaLayout>

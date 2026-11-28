@@ -1,0 +1,40 @@
+---
+import Layout from "./Layout.astro";
+import Navegacao from "../components/Navegacao";
+
+interface Props {
+  titulo: string;
+  numero: number;
+  total: number;
+}
+
+const { titulo, numero, total } = Astro.props;
+const etapas = Array.from({ length: total }, (_, i) => i + 1);
+---
+
+<Layout title={`${titulo} (enigma ${numero} de ${total})`}>
+  <main class="mx-auto flex min-h-svh w-full max-w-3xl flex-col items-center px-5 pb-28 pt-12 sm:pt-16">
+    <div role="img" aria-label={`Enigma ${numero} de ${total}`} class="flex items-center gap-2">
+      {
+        etapas.map((n) => (
+          <span
+            class:list={[
+              "h-2.5 rounded-full",
+              n === numero ? "w-8 bg-iris" : n < numero ? "w-2.5 bg-iris/40" : "w-2.5 bg-ink/15",
+            ]}
+          />
+        ))
+      }
+    </div>
+
+    <h1 class="mt-8 text-balance text-center text-[clamp(2rem,8vw,3.5rem)] font-extrabold leading-[1.05] tracking-tight">
+      {titulo}
+    </h1>
+
+    <div class="mt-10 flex w-full flex-col items-center gap-10">
+      <slot />
+    </div>
+  </main>
+
+  <Navegacao client:load rota={Astro.url.pathname} />
+</Layout>

@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme static {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-letter: "Literata", Georgia, "Times New Roman", serif;
+
+  --color-page: #f4f7ff;
+  --color-ink: #17203d;
+  --color-iris: #008000;
+  --color-iris-deep: #0a5c0a;
+  --color-iris-soft: #0d730d;
+  --color-sun: #ffd700;
+  --color-petal: #ff1493;
+  --color-mint: #9932cc;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+  }
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---------- Envelope ---------- */
+
+/* A largura do envelope define o espaço reservado para a aba aberta */
+.envelope-wrap {
+  --w: min(86vw, 24rem);
+  width: var(--w);
+  padding-top: calc(var(--w) * 0.43);
+}
+
+.envelope-pocket {
+  clip-path: polygon(0 100%, 0 35%, 50% 55%, 100% 35%, 100% 100%);
+}
+
+.envelope-flap {
+  z-index: 30;
+  transform-origin: top center;
+  clip-path: polygon(0 0, 100% 0, 100% 64%, 50% 100%, 0 64%);
+  transition:
+    transform 700ms cubic-bezier(0.4, 0, 0.2, 1),
+    z-index 0s linear 350ms;
+}
+
+.envelope-flap[data-open="true"] {
+  z-index: 0;
+  transform: rotateX(180deg);
+}
+
+/* ---------- Confete ---------- */
+
+.confetti-piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.5rem;
+  height: 0.9rem;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-burst var(--dur) cubic-bezier(0.2, 0.7, 0.3, 1) var(--delay) forwards;
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  40% {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx) * 0.7), var(--up), 0) rotate(calc(var(--rot) * 0.5));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--down), 0) rotate(var(--rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-flap {
+    transition: none;
+  }
+  .confetti-piece {
+    display: none;
+  }
+}
+
+/* ---------- Roda de ações ---------- */
+ 
+.roda-acao {
+  cursor: pointer;
+  outline: none;
+}
+ 
+.roda-acao:hover .roda-forma {
+  opacity: 0.88;
+}
+ 
+.roda-acao:active .roda-forma {
+  opacity: 0.72;
+}
+ 
+.roda-acao:focus-visible .roda-forma {
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+
+/* ---------- Glitch ---------- */
+ 
+/* Texto com separação de cores (RGB) e tremor ocasional */
+.glitch {
+  position: relative;
+  display: block;
+  overflow-wrap: anywhere;
+  animation: glitch-jitter 3.7s steps(1) infinite;
+}
+ 
+.glitch::before,
+.glitch::after {
+  content: attr(data-texto);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+ 
+.glitch::before {
+  color: #ff2e63;
+  animation: glitch-a 2.6s steps(1) infinite;
+}
+ 
+.glitch::after {
+  color: #00b7c7;
+  animation: glitch-b 2.1s steps(1) infinite;
+}
+ 
+@keyframes glitch-jitter {
+  0%, 88%, 100% { transform: none; }
+  90% { transform: translate(2px, 0) skewX(-4deg); }
+  93% { transform: translate(-3px, 0); }
+  96% { transform: translate(1px, 0) skewX(2deg); }
+}
+ 
+@keyframes glitch-a {
+  0% { clip-path: inset(0 0 70% 0); transform: translate(-3px, 0); }
+  15% { clip-path: inset(40% 0 30% 0); transform: translate(4px, 1px); }
+  30% { clip-path: inset(10% 0 60% 0); transform: translate(-5px, 0); }
+  45% { clip-path: inset(70% 0 5% 0); transform: translate(3px, -1px); }
+  60% { clip-path: inset(0 0 0 0); transform: translate(-2px, 0); }
+  75% { clip-path: inset(55% 0 20% 0); transform: translate(5px, 0); }
+  90% { clip-path: inset(20% 0 50% 0); transform: translate(-4px, 1px); }
+  100% { clip-path: inset(0 0 70% 0); transform: translate(-3px, 0); }
+}
+ 
+@keyframes glitch-b {
+  0% { clip-path: inset(60% 0 10% 0); transform: translate(3px, 0); }
+  20% { clip-path: inset(5% 0 75% 0); transform: translate(-4px, -1px); }
+  35% { clip-path: inset(35% 0 40% 0); transform: translate(5px, 0); }
+  50% { clip-path: inset(80% 0 0 0); transform: translate(-3px, 1px); }
+  65% { clip-path: inset(15% 0 55% 0); transform: translate(2px, 0); }
+  80% { clip-path: inset(45% 0 25% 0); transform: translate(-5px, 0); }
+  100% { clip-path: inset(60% 0 10% 0); transform: translate(3px, 0); }
+}
+ 
+/* Blocos inteiros distorcidos, cada um com um ritmo diferente */
+.distorcido-a { animation: glitch-shift 4.3s steps(1) infinite; }
+.distorcido-b { animation: glitch-shift 6.1s steps(1) infinite; }
+.distorcido-c { animation: glitch-shift 5.3s steps(1) infinite; }
+ 
+@keyframes glitch-shift {
+  0%, 90%, 100% { transform: skewX(-1.5deg); filter: none; }
+  91% { transform: translate(-7px, 1px) skewX(7deg); filter: hue-rotate(35deg) saturate(1.6); }
+  93% { transform: translate(6px, -2px) skewX(-9deg); filter: hue-rotate(-25deg); }
+  95% { transform: translate(-3px, 0) skewX(3deg); filter: none; }
+}
+ 
+/* Tremor forte ao clicar na carta (só deslocamento, sem piscar) */
+.glitch-estouro {
+  animation: glitch-burst 450ms steps(1) forwards;
+}
+ 
+@keyframes glitch-burst {
+  0% { transform: translate(-10px, 2px) skewX(10deg); }
+  20% { transform: translate(12px, -3px) skewX(-12deg); }
+  40% { transform: translate(-8px, 0) skewX(8deg); }
+  60% { transform: translate(9px, 2px) skewX(-6deg); }
+  80% { transform: translate(-4px, -1px) skewX(4deg); }
+  100% { transform: translate(0, 0) skewX(0); }
+}
+ 
+/* Linhas de varredura e faixa de interferência */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(23, 32, 61, 0.07) 0,
+    rgba(23, 32, 61, 0.07) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+ 
+.scanbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -20vh;
+  height: 20vh;
+  background: linear-gradient(to bottom, transparent, rgba(75, 79, 224, 0.08), transparent);
+  animation: scanbar 7s linear infinite;
+}
+ 
+@keyframes scanbar {
+  to { transform: translateY(140vh); }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before,
+  .glitch::after {
+    display: none;
+  }
+  .glitch,
+  .distorcido-a,
+  .distorcido-b,
+  .distorcido-c,
+  .scanbar {
+    animation: none;
+  }
+}
+ 
+/* ---------- Chamada para abrir a carta ---------- */
+ 
+.cta-pulso {
+  animation: cta-pulso 2.4s ease-out infinite;
+}
+ 
+@keyframes cta-pulso {
+  0% { box-shadow: 0 0 0 0 rgba(75, 79, 224, 0.45); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(75, 79, 224, 0); }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  .cta-pulso {
+    animation: none;
+  }
+}

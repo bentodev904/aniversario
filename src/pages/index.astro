@@ -1,16 +1,39 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import TextoGlitch from "../components/TextoGlitch";
+import FragmentosGlitch from "../components/FragmentosGlitch";
+import CartaGlitch from "../components/CartaGlitch";
+import { carta } from "../data/carta";
+import { FRASES_SUBTITULO, frasesTitulo } from "../data/glitch";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={`Feliz aniversário, ${carta.destinatario}!`}>
+  <FragmentosGlitch client:load />
+  <div class="scanlines pointer-events-none fixed inset-0 z-30" aria-hidden="true"></div>
+  <div class="scanbar pointer-events-none z-30" aria-hidden="true"></div>
+
+  <main class="relative z-10 mx-auto flex min-h-svh w-full max-w-3xl flex-col items-center px-5 pb-24 pt-14 sm:pt-20">
+    <header class="distorcido-c w-full text-center font-glitch">
+      <h1 class="min-h-[3.4em] text-[clamp(1.75rem,7vw,3.25rem)] font-bold leading-[1.1] tracking-tight">
+        <TextoGlitch
+          client:load
+          frases={frasesTitulo(carta.destinatario)}
+          rotulo={`Feliz aniversário, ${carta.destinatario}!`}
+          intervalo={2600}
+          nivel={0.55}
+        />
+      </h1>
+      <p class="mx-auto mt-5 min-h-14 max-w-md text-lg text-ink/70">
+        <TextoGlitch
+          client:load
+          frases={FRASES_SUBTITULO}
+          rotulo="Tem uma carta esperando por você."
+          intervalo={3400}
+          nivel={0.15}
+        />
+      </p>
+    </header>
+
+    <CartaGlitch client:load destinatario={carta.destinatario} />
+  </main>
+</Layout>
