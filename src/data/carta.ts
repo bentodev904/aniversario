@@ -18,9 +18,9 @@ export const carta: Carta = {
   data: "29/11/2026",
   saudacao: "Querida Morgana,",
   paragrafos: [
-    "Aqui vai o primeiro parágrafo da carta. Substitua este texto pelo que você quiser dizer.",
-    "Este é o segundo parágrafo. Você pode adicionar quantos precisar, basta incluir novos textos nesta lista.",
-    "E este é o último parágrafo, para fechar a mensagem.",
+    "Se você chegou até aqui, significa que eu calculei corretamente e os desafios estavam todos à sua altura. Coisa rara de conseguir, visto que você é, sem a menor sombra de dúvida, a pessoa mais inteligente que eu conheço. E olha que eu conheço gente muito inteligente.",
+    "Espero que você tenha se divertido com os enigmas, e que nesses próximos 50 anos, gostaria que sua vida fosse mais simples, e que você conseguisse enxergar sempre o que realmente importa. Que você continue sendo essa pessoa incrível, que consegue resolver qualquer problema, e que nunca perca a capacidade de surpreender e se superar. Que você continue sendo essa pessoa que me inspira todos os dias, e que eu tenho a sorte de ter na minha vida.",
+    "E, por fim, quero dizer que tenho orgulho de ser seu filho.",
   ],
-  despedida: "Com carinho,",
+  despedida: "Feliz aniversário mãe,",
 };

@@ -1,7 +1,6 @@
 ---
 import EnigmaLayout from "../../layouts/EnigmaLayout.astro";
 import BlocoTexto from "../../components/BlocoTexto.astro";
-import Arquivo from "../../components/Arquivo.astro";
 import Quiz from "../../components/Quiz";
 import type { Pergunta } from "../../components/Quiz";
 import ImagemEditavel from "../../components/ImagemEditavel";
@@ -10,42 +9,31 @@ import ProximoPasso from "../../components/ProximoPasso";
 const perguntas: Pergunta[] = [
   {
     tipo: "escolha",
-    pergunta: "[Pergunta 1 de múltipla escolha]",
-    opcoes: ["[Opção A]", "[Opção B]", "[Opção C]"],
+    pergunta: "--- / --.- ..- . / --- / .-. . ... ..- .-.. - .- -.. --- / .--. .-. --- .. -... . ..--..",
+    opcoes: ["Usar cueiro", "Não usar cueiro", "Trocar o cueiro"],
     correta: 0,
-    dica: "[Dica opcional]",
-  },
-  {
-    tipo: "texto",
-    pergunta: "[Pergunta 2, com resposta escrita]",
-    respostas: ["resposta", "outra forma aceita"],
-    dica: "[Dica opcional]",
+    dica: "É o contrário, traduz o código morse.",
   },
 ];
 ---
 
-<EnigmaLayout numero={1} total={1} titulo="[Título do enigma]">
-  <BlocoTexto titulo="[Título do texto]">
-    <p>[Escreva aqui o texto que introduz o enigma.]</p>
-    <p>[Você pode usar quantos parágrafos quiser.]</p>
+<EnigmaLayout numero={1} total={1} titulo="memoria terribilis">
+  <BlocoTexto titulo="Enigma 1">
+    <p>Um momento engraçado...</p>
   </BlocoTexto>
 
   <ImagemEditavel
     client:load
-    src="/enigmas/exemplo.svg"
-    alt="[Descreva a imagem]"
-    legenda="[Legenda opcional]"
+    src="/enigmas/1.png"
+    alt="Imagem com cores e brilho alterados, que precisa ser ajustada para revelar a mensagem"
+    legenda="Imagem que precisa ser ajustada para revelar a mensagem"
     enigmaId="e1-imagem"
-    alvo={{ brilho: 200, tolerancia: 20 }}
-    dica="[Dica opcional sobre como ajustar a imagem]"
-    mensagemRevelada="[Mensagem que aparece quando a imagem é ajustada corretamente]"
+    alvo= {{ brilho: 200, saturacao: 300, tolerancia: 30 }}
+    dica="Acenda a Luz"
+    mensagemRevelada="É suficiente."
   />
 
-  <Quiz client:load enigmaId="e1-quiz" perguntas={perguntas} mensagemFinal="[Mensagem ao acertar tudo]" />
+  <Quiz client:load enigmaId="e1-quiz" perguntas={perguntas} mensagemFinal="Siga em frente" />
 
-  <Arquivo nome="[Nome do arquivo]" descricao="[O que há dentro dele]" href="/arquivos/arquivo-exemplo.txt" />
-
-  <BlocoTexto />
-
-  <ProximoPasso client:load href="/carta" exige={["e1-imagem", "e1-quiz"]} />
+  <ProximoPasso client:load href="/enigmas/2" exige={["e1-imagem", "e1-quiz"]} />
 </EnigmaLayout>

@@ -1,0 +1,38 @@
+---
+import EnigmaLayout from "../../layouts/EnigmaLayout.astro";
+import BlocoTexto from "../../components/BlocoTexto.astro";
+import Quiz from "../../components/Quiz";
+import type { Pergunta } from "../../components/Quiz";
+import ImagemEditavel from "../../components/ImagemEditavel";
+import ProximoPasso from "../../components/ProximoPasso";
+
+const perguntas: Pergunta[] = [
+  {
+    tipo: "texto",
+    pergunta: "Como fica a frase com a dica da imagem? Não precisa de ponto final.",
+    respostas: ["Rhea americana, Rhea americana, Rhea americana, cada um com seus problemas","rhea americana, rhea americana, rhea americana, cada um com seus problemas", "Rhea americana Rhea americana Rhea americana cada um com seus problemas", "rhea americana rhea americana rhea americana cada um com seus problemas"],
+    dica: "1. Anagrama na imagem, sinonimo de técnico = cientifico 2. Nome cientifico no lugar do nome comum na frase da camiseta do Kaio",
+  },
+];
+---
+
+<EnigmaLayout numero={2} total={2} titulo="Ῥεΐδαι Ῥεΐδαι Ῥεΐδαι">
+  <BlocoTexto titulo="Enigma 2">
+    <p>Uma perspectiva relativa ou pertencente às americas, diz respeito à resolução de problemas.</p>
+  </BlocoTexto>
+
+  <ImagemEditavel
+    client:load
+    src="/enigmas/2.png"
+    alt="Imagem com cores e brilho alterados, que precisa ser ajustada para revelar a mensagem"
+    legenda="Imagem que precisa ser ajustada para revelar a mensagem"
+    enigmaId="e2-imagem"
+    alvo= {{ brilho: 200, saturacao: 300, tolerancia: 30 }}
+    dica="Acenda a Luz"
+    mensagemRevelada="É suficiente."
+  />
+
+  <Quiz client:load enigmaId="e2-quiz" perguntas={perguntas} mensagemFinal="Siga em frente" />
+
+  <ProximoPasso client:load href="/enigmas/3" exige={["e2-imagem", "e2-quiz"]} />
+</EnigmaLayout>

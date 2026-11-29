@@ -1,0 +1,44 @@
+---
+import EnigmaLayout from "../../layouts/EnigmaLayout.astro";
+import BlocoTexto from "../../components/BlocoTexto.astro";
+import Quiz from "../../components/Quiz";
+import Arquivo from "../../components/Arquivo.astro";
+import type { Pergunta } from "../../components/Quiz";
+import ImagemEditavel from "../../components/ImagemEditavel";
+import ProximoPasso from "../../components/ProximoPasso";
+
+const perguntas: Pergunta[] = [
+  {
+    tipo: "texto",
+    pergunta: "jfzo l hvf ovnz?",
+    respostas: ["O que realmente importa na vida é o pneu estar cheio"],
+    dica: "1. Anagrama na imagem, sinonimo de técnico = cientifico 2. Nome cientifico no lugar do nome comum na frase da camiseta do Kaio",
+  },
+];
+---
+
+<EnigmaLayout numero={3} total={3} titulo="λῆμμα">
+  <BlocoTexto titulo="Enigma 3">
+    <p>Uma frase curta, divisa ou princípio que guia uma pessoa, família, instituição ou nação.</p>
+  </BlocoTexto>
+
+  <ImagemEditavel
+    client:load
+    src="/enigmas/3.png"
+    alt="Imagem com cores e brilho alterados, que precisa ser ajustada para revelar a mensagem"
+    legenda="Imagem que precisa ser ajustada para revelar a mensagem"
+    enigmaId="e3-imagem"
+    alvo= {{ brilho: 200, saturacao: 300, tolerancia: 30 }}
+    dica="Acenda a Luz"
+    mensagemRevelada="É suficiente."
+  />
+
+  <Quiz client:load enigmaId="e3-quiz" perguntas={perguntas} mensagemFinal="Siga em frente" />
+
+   <Arquivo client:load href="../../../public/arquivos/BaseX.docx"
+    nome="BaseX.docx"
+    descricao="Arquivo de texto com a dica para o enigma 3"
+  />
+
+  <ProximoPasso client:load href="/carta" exige={["e3-imagem", "e3-quiz"]} />
+</EnigmaLayout>

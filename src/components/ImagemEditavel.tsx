@@ -110,7 +110,7 @@ export default function ImagemEditavel({
     <figure className="w-full max-w-3xl">
       <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink ring-1 ring-ink/10">
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-ink ring-1 ring-ink/10">
             {erro ? (
               <div className="flex h-full items-center justify-center p-6 text-center text-white/80">
                 Imagem não encontrada. Coloque o arquivo em public{src} do projeto.

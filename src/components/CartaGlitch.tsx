@@ -42,10 +42,10 @@ export default function CartaGlitch({ destinatario }: Props) {
       {/* envelope aberto e torto */}
       <div className={`distorcido-a ${estouro}`}>
         <div className="envelope-wrap mx-auto">
-          <div className="relative block aspect-[4/3] w-full [perspective:900px]">
+          <div className="relative block aspect-4/3 w-full perspective-[900px]">
             <span className="absolute inset-0 z-0 rounded-xl bg-iris-deep shadow-xl shadow-iris/30" />
             <span data-open="true" className="envelope-flap absolute inset-x-0 top-0 block h-[55%] rounded-t-xl bg-iris-soft" />
-            <span className="absolute inset-x-[7%] top-[8%] z-10 block h-[78%] -translate-y-[36%] overflow-hidden rounded-md bg-white p-3 font-glitch text-[10px] leading-tight text-ink/60 shadow-md">
+            <span className="absolute inset-x-[7%] top-[8%] z-10 block h-[78%] translate-y-[-36%] overflow-hidden rounded-md bg-white p-3 font-glitch text-[10px] leading-tight text-ink/60 shadow-md">
               {FRASES_PAPEL.slice(0, 3).map((_, i) => (
                 <TextoGlitch
                   key={i}
@@ -93,8 +93,8 @@ export default function CartaGlitch({ destinatario }: Props) {
               <p className="font-semibold">
                 <TextoGlitch frases={[LINHA_LEGIVEL]} nivel={0} />
               </p>
-              <TextoGlitch frases={FRASES_PARAGRAFO_1} intervalo={3200} nivel={0.65} className="min-h-[8.5rem] sm:min-h-[6rem]" />
-              <TextoGlitch frases={FRASES_PARAGRAFO_2} intervalo={3800} nivel={0.65} className="min-h-[8.5rem] sm:min-h-[6rem]" />
+              <TextoGlitch frases={FRASES_PARAGRAFO_1} intervalo={3200} nivel={0.65} className="min-h-34 sm:min-h-24" />
+              <TextoGlitch frases={FRASES_PARAGRAFO_2} intervalo={3800} nivel={0.65} className="min-h-34 sm:min-h-24" />
             </div>
 
             <p className="mt-8 min-h-7">
